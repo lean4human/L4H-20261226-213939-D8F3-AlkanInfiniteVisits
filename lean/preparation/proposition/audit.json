@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Parameter zero is outside the question. Parameters one and two give divisors two and three.",
+      "clause": "parameter",
+      "conclusion": "The proposed property concerns every member of the family defined in the original post.",
+      "definitions": "The divisor is the fixed parameter plus one, and is at least two on the target domain.",
+      "dependencies": "Natural addition and order preserve the positive integer restriction without an extra assumption.",
+      "hypotheses": "The same positive parameter controls all times and all requested values for its own sequence.",
+      "nonvacuity": "Both first examples exercise parameters inside the scope and give different sequences.",
+      "quantifiers": "The parameter is universally quantified over naturals with lower bound one.",
+      "scope_and_credit": "The final clause of Alkan's question expressly requires every parameter at least one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formal auxiliary index zero equals zero, and neither the recurrence at positive steps nor the requested visit uses it.",
+      "clause": "initial",
+      "conclusion": "The first positive index is fixed and subsequently anchors the sequence.",
+      "definitions": "The equation states alkanTerm i 1 equals one, as in the source's definition.",
+      "dependencies": "Structural recursion at zero, one, and successive positive indices is well founded.",
+      "hypotheses": "No recurrence or divisibility test is run at index one.",
+      "nonvacuity": "Both cited sequences begin at one with the value one.",
+      "quantifiers": "The initial term is assigned separately for every positive parameter at index one.",
+      "scope_and_credit": "The initial equation appears in the source definition and in the pinned external definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the preceding value is the initial one, and both examples return one.",
+      "clause": "indices",
+      "conclusion": "The recursion examines its preceding term before applying one of the two updates.",
+      "definitions": "This form covers precisely the source's integer indices greater than one.",
+      "dependencies": "Pattern matching on naturals fixes the same base and successor indices.",
+      "hypotheses": "The source's indices are positive, with only the initial term exceptional.",
+      "nonvacuity": "The first six terms of both examples were checked with the canonical definition.",
+      "quantifiers": "All natural indices of the form n plus two are in the recurrence branch.",
+      "scope_and_credit": "The index shift is a Lean notation choice within the same original recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is unused even at the first recurrence index, which uses index one.",
+      "clause": "previous",
+      "conclusion": "The divisor test and both branches use this same preceding term.",
+      "definitions": "The index n plus one precedes n plus two by exactly one.",
+      "dependencies": "Structural recursion and the exact-definition check verify use of the same preceding term.",
+      "hypotheses": "Every recursive call occurs at a strictly smaller positive index.",
+      "nonvacuity": "The fourth recurrence terms differ because both preceding terms are two with different divisors.",
+      "quantifiers": "The previous term uses the same parameter as the current term.",
+      "scope_and_credit": "The source uses a_i(n-1), and datdzrgb's pinned definition uses the same shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the previous term is two, divisor two passes and divisor three fails.",
+      "clause": "test",
+      "conclusion": "The condition selects division exactly when it holds and subtraction otherwise.",
+      "definitions": "Natural divisibility is exact, so the test detects a zero remainder.",
+      "dependencies": "The natural divisibility predicate and its decision instance are canonical Lean operations.",
+      "hypotheses": "The divisor is i plus one and is positive for the relevant parameter domain.",
+      "nonvacuity": "Both branches occur in the two checked OEIS examples.",
+      "quantifiers": "At every recurrence index test whether the fixed divisor divides the preceding term.",
+      "scope_and_credit": "This is the divisibility condition printed in the MathOverflow definition and in both OEIS recurrences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the fourth index of the first sequence, two divided by two gives one.",
+      "clause": "divide",
+      "conclusion": "The next term is the intended exact quotient and therefore remains positive.",
+      "definitions": "Natural division agrees with integer division on the divisible positive values used here.",
+      "dependencies": "Lean verifies positivity via Nat.le_of_dvd and Nat.div_pos and the bound via Nat.div_le_self.",
+      "hypotheses": "The previous term is positive by induction, and a positive divisor of it is at most that term.",
+      "nonvacuity": "The division branch is exercised by both cited examples during their first six terms.",
+      "quantifiers": "The exact quotient is taken only for a preceding term divisible by the fixed divisor.",
+      "scope_and_credit": "The quotient branch matches the source and the pinned third-party definition without new hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural subtraction does not truncate here. At index four in the second sequence the result is two.",
+      "clause": "subtract",
+      "conclusion": "The resulting difference is positive and is at most the current index.",
+      "definitions": "The expression subtracts the preceding value from the current index.",
+      "dependencies": "The boundedness and positivity proof uses natural recursion, exact quotients, and arithmetic.",
+      "hypotheses": "The previous term is at most the previous index, proved inductively in Lean.",
+      "nonvacuity": "The checked first and second sequences use this branch, including the update at index two.",
+      "quantifiers": "The subtraction is evaluated at each recurrence index when exact divisibility fails.",
+      "scope_and_credit": "The fallback branch matches the MathOverflow and both OEIS descriptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target zero is outside scope, and the actual sequence is positive at all positive indices.",
+      "clause": "targets",
+      "conclusion": "The question requires recurrent visits to each such value rather than only an unbounded range.",
+      "definitions": "The formal guard one at most m is the same as positivity for a natural m.",
+      "dependencies": "The guard converts directly between the frozen natural statement and the external infinite-set formulation.",
+      "hypotheses": "The target is independent of the fixed parameter and of the starting cutoff.",
+      "nonvacuity": "The value one and later values in both examples are in the quantified range, though finite checks cannot prove recurrence.",
+      "quantifiers": "For each fixed allowed parameter, the property ranges over every positive integer target.",
+      "scope_and_credit": "Alkan's Question paragraph expressly asks about all positive integer targets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case of zero cutoff already requires a positive index, and no use is made of the artificial zero term.",
+      "clause": "repeat",
+      "conclusion": "The formulation demands infinitely many hits for each parameter and target.",
+      "definitions": "An infinite subset of natural indices is unbounded, and a bounded set of such indices is finite.",
+      "dependencies": "Lean proves equivalence using finiteness of bounded initial segments and exact equality of definitions.",
+      "hypotheses": "The cutoff is arbitrary and has no upper bound from the author's observations.",
+      "nonvacuity": "Finite sample prefixes illustrate occurrences only, leaving the recurrence assertion open.",
+      "quantifiers": "For each parameter and target, every natural cutoff must have a later witness index.",
+      "scope_and_credit": "The quantifier represents Alkan's infinitely many times and adds no numerical search cutoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal consecutive sequence values are allowed and are seen early in both examples.",
+      "clause": "hit",
+      "conclusion": "The target is required as an exact value, with no congruence or approximation replacing equality.",
+      "definitions": "The equation alkanTerm i n equals m identifies the value at a single positive index.",
+      "dependencies": "Lean checks the target equality after transporting the entire external recurrence by structural induction.",
+      "hypotheses": "The equality uses the canonical recurrence at its own fixed parameter, not an arbitrary orbit or a new start.",
+      "nonvacuity": "Both example prefix comparisons verify exact values with the stated indexing and recurrence.",
+      "quantifiers": "The same witness index beyond the cutoff must attain the previously selected value.",
+      "scope_and_credit": "The hit predicate matches the single positive-value question in the fixed source.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "33ebff393b8010fb526ba2368ccc22bcdb4fff256a3ff9c89ac2190f0d7ecd41",
+  "repository": "lean4human/L4H-20261226-213939-D8F3-AlkanInfiniteVisits",
+  "reviewer_operation": "site-review-3AU1lo0Kia-IuMndBxkj47WJC-FxXLVCx2kiItQ_Yh8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The indexed definition begins at one with value one, then tests divisibility by the fixed parameter plus one. The exact quotient and the fallback subtraction use the same preceding term and the stated current index. The two examples specialize these definitions, and the sole Question quantifies over all positive parameters and target values with infinitely many visiting indices. The frozen natural-number recurrence agrees with the pinned OMA definition; positivity and the bound by the index preserve the source's subtraction. Unbounded visits and infinitely many positive visits were checked equivalent in Lean.",
+  "source_digest": "e0cbf9df92b5d68f2261901e699f843d7401eeaf9eb41f06d0a795a7f4d9d19c",
+  "target_id": "proposition"
+}
