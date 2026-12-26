@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c1580cb2c367771c65b16ac141ea7a727127c86b5e942c77502018962177b5e7",
-      "source": {
-        "revision": "ec61126f680dbd0e67412dc75cba961d337f70bc",
-        "path": "README.md",
-        "sha256": "e0cbf9df92b5d68f2261901e699f843d7401eeaf9eb41f06d0a795a7f4d9d19c",
-        "authors": [
-          "Altug Alkan"
-        ],
-        "locator": "Alkan, MathOverflow 396438, third revision, Definition through Question, including the two examples and the final quantifier over parameters.",
-        "prior_credit": "Altug Alkan stated the conjecture in OEIS A345877 on June 28, 2021. The MathOverflow question signed Alkan appeared the next day and later linked the first two examples."
-      },
       "reading": {
         "en": {
           "statement": "For every positive integer $i$, does the sequence $a_i$ defined by division or subtraction take every positive integer value infinitely often? Equivalently, for every $i\\ge1$, $m\\ge1$ and $B\\ge0$ in $\\mathbb Z$, is there an integer $n>B$ with $a_i(n)=m$?",
@@ -35,7 +23,43 @@
           "title": "Alkan 数列族中的每个数列是否都会无穷多次取到每个正整数",
           "value": "判定固定任一除数后，每个正整数是否在任意指定的下标之后还会出现。有限的观察无法区分只出现过一次和会无穷多次出现。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Index zero is unused. The divisor is at least two. The cutoff can be zero and the witness index must be strictly larger. The observation bounds in the opening paragraph are not restrictions on the question.",
+        "correspondence": {
+          "conclusion": "Every positive target occurs at arbitrarily large indices for each fixed positive parameter.",
+          "correspondence": "The two branches use exact division when the previous value is divisible by the fixed divisor, and otherwise the current index minus that previous value. The first term is one. A positive previous term no larger than its index yields a positive quotient no larger than the new index on the division branch. On the other branch subtracting it from the next index gives a positive result and never truncates. Over natural numbers an infinite set of indices is equivalent to a set containing an index beyond every cutoff. The index may depend on all three preceding choices.",
+          "definitions": "The parameter and target are positive integers. The cutoff is a nonnegative integer. Only positive indices are used. The sequence values are natural numbers.",
+          "hypotheses": "Fix a positive integer $i$. Define $a_i(1)=1$. At each integer index $n\\ge2$ put\n$$a_i(n)=\n\\begin{cases}\na_i(n-1)/(i+1) & \\text{if } i+1\\mid a_i(n-1),\\\\\nn-a_i(n-1) & \\text{otherwise}.\n\\end{cases}$$",
+          "reviewer": "site-review-3AU1lo0Kia-IuMndBxkj47WJC-FxXLVCx2kiItQ_Yh8",
+          "scope": "Index zero is unused. The divisor is at least two. The cutoff can be zero and the witness index must be strictly larger. The observation bounds in the opening paragraph are not restrictions on the question.",
+          "source_statement": "For every positive integer $i$, does the sequence $a_i$ defined by division or subtraction take every positive integer value infinitely often? Equivalently, for every $i\\ge1$, $m\\ge1$ and $B\\ge0$ in $\\mathbb Z$, is there an integer $n>B$ with $a_i(n)=m$?"
+        },
+        "dependencies": "Recursion on natural numbers, divisibility, quotient, subtraction and order.",
+        "domains": "The parameter and target are positive integers. The cutoff is a nonnegative integer. Only positive indices are used. The sequence values are natural numbers.",
+        "evidence": {
+          "audit_sha256": "a83573436f8782546966f6489b499ef3b1e3e41e47c269b9b1bb94003e5b4f9a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "33ebff393b8010fb526ba2368ccc22bcdb4fff256a3ff9c89ac2190f0d7ecd41"
+        },
+        "nonvacuity": "The first two parameter choices agree up to the third term. At index four the first sequence divides two by two and reaches one. The second sequence subtracts two from four and reaches two.",
+        "preparer": "site-publication-ec61126f680dbd0e67412dc75cba961d337f70bc",
+        "reviewer": "site-review-3AU1lo0Kia-IuMndBxkj47WJC-FxXLVCx2kiItQ_Yh8",
+        "source_sha256": "e0cbf9df92b5d68f2261901e699f843d7401eeaf9eb41f06d0a795a7f4d9d19c",
+        "target_digest": "c1580cb2c367771c65b16ac141ea7a727127c86b5e942c77502018962177b5e7"
+      },
+      "source": {
+        "authors": [
+          "Altug Alkan"
+        ],
+        "locator": "Alkan, MathOverflow 396438, third revision, Definition through Question, including the two examples and the final quantifier over parameters.",
+        "path": "README.md",
+        "prior_credit": "Altug Alkan stated the conjecture in OEIS A345877 on June 28, 2021. The MathOverflow question signed Alkan appeared the next day and later linked the first two examples.",
+        "revision": "ec61126f680dbd0e67412dc75cba961d337f70bc",
+        "sha256": "e0cbf9df92b5d68f2261901e699f843d7401eeaf9eb41f06d0a795a7f4d9d19c"
+      },
+      "state": "ready",
+      "target_digest": "c1580cb2c367771c65b16ac141ea7a727127c86b5e942c77502018962177b5e7"
     }
   }
 }
